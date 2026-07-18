@@ -1,0 +1,12 @@
+{
+    "job_name": "2026-07-18__08-01-47",
+    "environment": {
+        "type": "docker",
+        "force_build": true
+    },
+    "tasks": [
+        {
+            "path": "."
+        }
+    ]
+}

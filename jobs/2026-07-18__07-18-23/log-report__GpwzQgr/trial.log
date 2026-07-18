@@ -1,0 +1,88 @@
+Trial log-report__GpwzQgr failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__gpwzqgr__env --project-directory /mnt/d/log-report-fixed/log-report/environment -f /tmp/tmp2jkyu8e0/log-report__GpwzQgr__env-docker-compose-resources.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1ov8695e/docker-compose-environment.json -f /tmp/tmp1ma4zbez/docker-compose-mounts.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpqm3bhy9i/docker-compose-egress-control-services.json build. Return code: 1. Stdout:  Image log-report__gpwzqgr__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 570B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 451B 0.0s done
+#2 DONE 0.1s
+Dockerfile:5
+
+--------------------
+
+   3 |     #   docker pull python:3.11-slim-bookworm
+
+   4 |     #   docker inspect --format='{{index .RepoDigests 0}}' python:3.11-slim-bookworm
+
+   5 | >>> FROM FROM python:3.11-slim-bookworm@sha256:b18992999dbe963a45a8a4da40ac2b1975be1a776d939d098c647482bcad5cba
+
+   6 |     
+
+   7 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: dockerfile parse error on line 5: FROM requires either one or three arguments
+
+. Stderr: None. 
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 350, in run
+    await self._prepare()
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1099, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1105, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 891, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__gpwzqgr__env --project-directory /mnt/d/log-report-fixed/log-report/environment -f /tmp/tmp2jkyu8e0/log-report__GpwzQgr__env-docker-compose-resources.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1ov8695e/docker-compose-environment.json -f /tmp/tmp1ma4zbez/docker-compose-mounts.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpqm3bhy9i/docker-compose-egress-control-services.json build. Return code: 1. Stdout:  Image log-report__gpwzqgr__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 570B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 451B 0.0s done
+#2 DONE 0.1s
+Dockerfile:5
+
+--------------------
+
+   3 |     #   docker pull python:3.11-slim-bookworm
+
+   4 |     #   docker inspect --format='{{index .RepoDigests 0}}' python:3.11-slim-bookworm
+
+   5 | >>> FROM FROM python:3.11-slim-bookworm@sha256:b18992999dbe963a45a8a4da40ac2b1975be1a776d939d098c647482bcad5cba
+
+   6 |     
+
+   7 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: dockerfile parse error on line 5: FROM requires either one or three arguments
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1052, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1037, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+  File "/home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__gpwzqgr__env --project-directory /mnt/d/log-report-fixed/log-report/environment -f /tmp/tmp2jkyu8e0/log-report__GpwzQgr__env-docker-compose-resources.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1ov8695e/docker-compose-environment.json -f /tmp/tmp1ma4zbez/docker-compose-mounts.json -f /home/bish/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpqm3bhy9i/docker-compose-egress-control-services.json cp main:/app/report.json jobs/2026-07-18__07-18-23/log-report__GpwzQgr/artifacts/app/report.json. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
